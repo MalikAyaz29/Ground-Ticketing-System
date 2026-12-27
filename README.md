@@ -1,6 +1,6 @@
 # Sports Ground Ticketing Management System
 
-A terminal-based **Sports Ground Ticketing Management System** developed in C++17 as a Data Structures and Algorithms (DSA) semester project. The application manages pending spectator booking requests, confirmed match/event tickets, and session cancellations without using external libraries or STL containers.
+A terminal-based **Sports Ground Ticketing Management System** developed in C++17 as a Data Structures and Algorithms (DSA) project. The application manages pending spectator booking requests, confirmed match/event tickets, and session cancellations without using external libraries or STL containers.
 
 ---
 
