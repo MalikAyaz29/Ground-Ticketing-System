@@ -4,3 +4,7 @@
 *.out
 GroundTicketingSystem
 .vscode/
+node_modules/
+dist/
+coverage/
+.env

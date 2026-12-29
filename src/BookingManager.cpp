@@ -4,6 +4,20 @@
 
 using namespace std;
 
+namespace {
+
+string truncateField(const string& text, size_t maxWidth) {
+    if (text.length() <= maxWidth) {
+        return text;
+    }
+    if (maxWidth <= 3) {
+        return text.substr(0, maxWidth);
+    }
+    return text.substr(0, maxWidth - 3) + "...";
+}
+
+}
+
 BookingManager::BookingManager() : head(nullptr), tail(nullptr), ticketCount(0) {}
 
 BookingManager::~BookingManager() {
@@ -57,9 +71,9 @@ void BookingManager::displayAllTickets() const {
         const Ticket& t = current->data;
         cout << left
              << setw(8) << t.ticketID
-             << setw(20) << t.spectatorName
-             << setw(22) << t.eventName
-             << setw(14) << t.matchDate
+             << setw(20) << truncateField(t.spectatorName, 19)
+             << setw(22) << truncateField(t.eventName, 21)
+             << setw(14) << truncateField(t.matchDate, 13)
              << right << setw(10) << fixed << setprecision(2)
              << t.ticketPrice << "\n";
         current = current->next;
@@ -82,6 +96,11 @@ bool BookingManager::searchTicket(int ticketID, Ticket& foundTicket) const {
 }
 
 bool BookingManager::deleteTicket(int ticketID) {
+    Ticket discarded;
+    return deleteTicket(ticketID, discarded);
+}
+
+bool BookingManager::deleteTicket(int ticketID, Ticket& removedTicket) {
     if (head == nullptr) {
         return false;
     }
@@ -89,6 +108,7 @@ bool BookingManager::deleteTicket(int ticketID) {
     // Unlink head node if it matches.
     if (head->data.ticketID == ticketID) {
         Node* toDelete = head;
+        removedTicket = toDelete->data;
         head = head->next;
         if (head == nullptr) {
             tail = nullptr;
@@ -103,6 +123,7 @@ bool BookingManager::deleteTicket(int ticketID) {
     Node* current = head->next;
     while (current != nullptr) {
         if (current->data.ticketID == ticketID) {
+            removedTicket = current->data;
             prev->next = current->next;
             if (current == tail) {
                 tail = prev;

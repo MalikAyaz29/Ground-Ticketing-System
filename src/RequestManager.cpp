@@ -4,6 +4,20 @@
 
 using namespace std;
 
+namespace {
+
+string truncateField(const string& text, size_t maxWidth) {
+    if (text.length() <= maxWidth) {
+        return text;
+    }
+    if (maxWidth <= 3) {
+        return text.substr(0, maxWidth);
+    }
+    return text.substr(0, maxWidth - 3) + "...";
+}
+
+}
+
 RequestManager::RequestManager() : front(nullptr), rear(nullptr), requestCount(0) {}
 
 RequestManager::~RequestManager() {
@@ -84,9 +98,9 @@ void RequestManager::displayPendingRequests() const {
         const Ticket& t = current->data;
         cout << left
              << setw(8) << t.ticketID
-             << setw(20) << t.spectatorName
-             << setw(22) << t.eventName
-             << setw(14) << t.matchDate
+             << setw(20) << truncateField(t.spectatorName, 19)
+             << setw(22) << truncateField(t.eventName, 21)
+             << setw(14) << truncateField(t.matchDate, 13)
              << right << setw(10) << fixed << setprecision(2)
              << t.ticketPrice << "\n";
         current = current->next;

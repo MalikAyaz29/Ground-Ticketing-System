@@ -32,6 +32,7 @@ public:
     void displayAllTickets() const;
     bool searchTicket(int ticketID, Ticket& foundTicket) const;
     bool deleteTicket(int ticketID);
+    bool deleteTicket(int ticketID, Ticket& removedTicket);
     int countTickets() const;
     bool ticketExists(int ticketID) const;
     int getHighestTicketID() const;

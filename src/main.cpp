@@ -1,3 +1,4 @@
+#include <cmath>
 #include <iomanip>
 #include <iostream>
 #include <limits>
@@ -113,8 +114,8 @@ bool readPriceInput(const string& prompt, float& outPrice) {
             continue;
         }
 
-        if (value < 0.0f) {
-            cout << "Error: Ticket price cannot be negative.\n";
+        if (!isfinite(value) || value < 0.0f) {
+            cout << "Error: Ticket price must be a non-negative finite number.\n";
             continue;
         }
 
@@ -301,22 +302,18 @@ void handleCancelTicket(BookingManager& bookingManager,
     }
 
     Ticket targetTicket;
-    if (!bookingManager.searchTicket(cancelID, targetTicket)) {
+    if (!bookingManager.deleteTicket(cancelID, targetTicket)) {
         cout << "\nError: Ticket ID " << cancelID
              << " does not exist in confirmed bookings. Cancellation aborted.\n";
         return;
     }
 
-    if (bookingManager.deleteTicket(cancelID)) {
-        targetTicket.status = "Cancelled";
-        cancellationManager.push(targetTicket);
-        storageManager.saveConfirmedTickets(bookingManager);
-        cout << "\nSuccess: Ticket ID " << cancelID
-             << " has been cancelled and recorded in the cancellation stack.\n";
-        printTicketDetails(targetTicket);
-    } else {
-        cout << "\nError: Unable to remove Ticket ID " << cancelID << ".\n";
-    }
+    targetTicket.status = "Cancelled";
+    cancellationManager.push(targetTicket);
+    storageManager.saveConfirmedTickets(bookingManager);
+    cout << "\nSuccess: Ticket ID " << cancelID
+         << " has been cancelled and recorded in the cancellation stack.\n";
+    printTicketDetails(targetTicket);
 }
 
 void handleViewStatistics(const BookingManager& bookingManager,

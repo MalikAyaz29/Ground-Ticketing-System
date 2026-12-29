@@ -1,4 +1,5 @@
 #include "StorageManager.h"
+#include <cmath>
 #include <fstream>
 #include <iostream>
 #include <sstream>
@@ -59,7 +60,7 @@ bool StorageManager::parseTicketLine(const string& line,
 
         size_t priceParsed = 0;
         float parsedPrice = stof(priceStr, &priceParsed);
-        if (priceParsed != priceStr.length() || parsedPrice < 0.0f) {
+        if (priceParsed != priceStr.length() || !isfinite(parsedPrice) || parsedPrice < 0.0f) {
             return false;
         }
 
@@ -83,8 +84,9 @@ bool StorageManager::saveConfirmedTickets(const BookingManager& bookingManager) 
         current = current->next;
     }
 
+    bool writeSuccess = outFile.good();
     outFile.close();
-    return true;
+    return writeSuccess;
 }
 
 bool StorageManager::loadConfirmedTickets(BookingManager& bookingManager) const {
@@ -125,8 +127,9 @@ bool StorageManager::savePendingRequests(const RequestManager& requestManager) c
         current = current->next;
     }
 
+    bool writeSuccess = outFile.good();
     outFile.close();
-    return true;
+    return writeSuccess;
 }
 
 bool StorageManager::loadPendingRequests(RequestManager& requestManager) const {
